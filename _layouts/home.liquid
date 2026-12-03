@@ -1,0 +1,82 @@
+---
+layout: default
+---
+{% comment %}
+  Lab home page: a banner with the lab's short name over a gold band with its full name,
+  then the welcome text, the projects and the news.
+  Front matter of _pages/home.md:
+    lead            the welcome text
+    banner_image    optional photo behind the banner, a path such as assets/img/banner.jpg;
+                    it is darkened so the white text stays readable. Without one the banner is solid.
+    projects_limit  how many projects to list (all of them are on /projects/)
+  The Principal Investigator line is read from _people (group: pi).
+{% endcomment %}
+{% assign pis = site.people | where: 'group', 'pi' | sort: 'order', 'last' %}
+{% assign projects = site.projects | sort: 'importance', 'last' %}
+{% assign projects_limit = page.projects_limit | default: 6 %}
+<div class="lab-home">
+  <section
+    class="lab-banner{% if page.banner_image %} lab-banner-photo{% endif %}"
+    {% if page.banner_image %}
+      style="background-image: url('{{ page.banner_image | relative_url }}');"
+    {% endif %}
+  >
+    <h1 class="lab-banner-title">
+      <span class="lab-banner-mark">{{ site.title }}</span>
+      <span class="lab-banner-name">{{ site.lab_name }}</span>
+    </h1>
+    <p class="lab-banner-affiliation">{{ site.lab_affiliation }}</p>
+  </section>
+
+  <section class="lab-section">
+    <h2 class="lab-heading">Welcome</h2>
+    {% if page.lead %}
+      <p class="lab-lead">{{ page.lead }}</p>
+    {% endif %}
+    {% assign body = content | strip %}
+    {% if body != '' %}
+      <div class="lab-prose">{{ content }}</div>
+    {% endif %}
+    {% if pis.size > 0 %}
+      <p class="lab-pi">
+        <span class="lab-pi-label">Principal Investigator</span>
+        {% for pi in pis %}
+          {% if pi.website %}<a href="{{ pi.website }}">{{ pi.name }}</a>{% else %}{{ pi.name }}{% endif %}
+          {%- unless forloop.last %}, {% endunless %}
+        {% endfor %}
+      </p>
+    {% endif %}
+  </section>
+
+  {% if projects.size > 0 %}
+    <section class="lab-section">
+      <div class="lab-section-head">
+        <h2 class="lab-heading">Projects</h2>
+        <a class="lab-more" href="{{ '/projects/' | relative_url }}">All projects</a>
+      </div>
+      <ul class="lab-project-list">
+        {% for project in projects limit: projects_limit %}
+          <li>
+            <a class="lab-project-list-title" href="{{ project.url | relative_url }}">{{ project.title }}</a>
+            <p>{{ project.description }}</p>
+          </li>
+        {% endfor %}
+      </ul>
+    </section>
+  {% endif %}
+
+  {% if site.news != blank %}
+    <section class="lab-section">
+      <h2 class="lab-heading">News</h2>
+      <ul class="lab-news">
+        {% assign news = site.news | reverse %}
+        {% for item in news limit: 5 %}
+          <li>
+            <time datetime="{{ item.date | date: '%Y-%m-%d' }}">{{ item.date | date: '%m/%d/%Y' }}</time>
+            <div>{{ item.content | remove: '<p>' | remove: '</p>' }}</div>
+          </li>
+        {% endfor %}
+      </ul>
+    </section>
+  {% endif %}
+</div>

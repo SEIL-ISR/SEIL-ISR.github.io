@@ -1,0 +1,67 @@
+{% comment %}
+  Navigation bar for the lab site; replaces the al_folio_core 1.0.15 include.
+  A black bar under a red strip, as on the Institute for Systems Research site. The lab's
+  short and full name link home, so there is no separate Home item. Menu items are the
+  pages with `nav: true`, in `nav_order`.
+  The toggler markup, ids and data attributes are the theme's: its scripts depend on them.
+{% endcomment %}
+<header>
+  <!-- Nav Bar -->
+  <nav id="navbar" class="navbar navbar-light navbar-expand-sm lab-navbar {% if site.navbar_fixed %}fixed-top{% else %}sticky-top{% endif %}" role="navigation">
+    <div class="container">
+      <a class="navbar-brand lab-brand" href="{{ '/' | relative_url }}" aria-label="{{ site.lab_name }}, home">
+        <span class="lab-brand-mark">{{ site.title }}</span>
+        <span class="lab-brand-name">{{ site.lab_name }}</span>
+      </a>
+      <!-- Navbar Toggle -->
+      <button
+        class="navbar-toggler collapsed navbar-toggler-main"
+        type="button"
+        data-nav-toggle="navbarNav"
+        aria-controls="navbarNav"
+        aria-expanded="false"
+        aria-label="Toggle navigation"
+      >
+        <span class="sr-only">Toggle navigation</span>
+        <span class="icon-bar top-bar"></span>
+        <span class="icon-bar middle-bar"></span>
+        <span class="icon-bar bottom-bar"></span>
+      </button>
+
+      <div class="collapse navbar-collapse navbar-collapse-main" id="navbarNav">
+        <ul class="navbar-nav navbar-menu-list flex-nowrap">
+          {% assign sorted_pages = site.pages | sort: 'nav_order' %}
+          {% for p in sorted_pages %}
+            {% if p.nav and p.autogen == null %}
+              <li class="nav-item {% if page.url contains p.url %}active{% endif %}">
+                <a class="nav-link" href="{{ p.url | relative_url }}">
+                  {{- p.title }}
+                  {% if page.url contains p.url %}
+                    <span class="sr-only">(current)</span>
+                  {% endif %}
+                </a>
+              </li>
+            {% endif %}
+          {% endfor %}
+          {% if site.enable_darkmode %}
+            <!-- Toogle theme mode -->
+            <li class="toggle-container">
+              <button id="light-toggle" type="button" title="Change theme" aria-label="Change color theme">
+                <i class="fa-half-sun-moon" id="light-toggle-system"></i>
+                <i class="fa-solid fa-moon" id="light-toggle-dark"></i>
+                <i class="fa-solid fa-sun" id="light-toggle-light"></i>
+              </button>
+            </li>
+          {% endif %}
+        </ul>
+      </div>
+    </div>
+  </nav>
+  {% if site.enable_darkmode %}
+    <script>
+      // The theme's toggle cycles light, dark and "system"; here it switches between light and dark.
+      // theme.js (in the page head) declares toggleThemeSetting, and its click handler looks the name up on each click.
+      toggleThemeSetting = () => setThemeSetting(determineThemeSetting() === "dark" ? "light" : "dark");
+    </script>
+  {% endif %}
+</header>

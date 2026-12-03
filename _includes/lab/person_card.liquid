@@ -1,0 +1,32 @@
+{% comment %}
+  One person card. Parameters: person (a document from _people); size ('large' for the
+  Principal Investigator's card, otherwise a grid card).
+  The photo is `image`, a file in assets/img/people/, shown in a 3:4 frame; without one the
+  frame holds a plain silhouette. Links are printed only for the fields that are set.
+{% endcomment %}
+{% assign person = include.person %}
+<div class="lab-person{% if include.size == 'large' %} lab-person-large{% endif %}">
+  <div class="lab-photo">
+    {% if person.image %}
+      <img src="{{ person.image | prepend: '/assets/img/people/' | relative_url }}" alt="{{ person.name }}" loading="lazy">
+    {% else %}
+      <svg viewBox="0 0 120 160" aria-hidden="true" focusable="false">
+        <circle cx="60" cy="62" r="27" />
+        <path d="M12 160c0-32 21-55 48-55s48 23 48 55z" />
+      </svg>
+    {% endif %}
+  </div>
+  <div class="lab-person-body">
+    <h3 class="lab-person-name">{{ person.name }}</h3>
+    {% if person.role %}<p class="lab-person-role">{{ person.role }}</p>{% endif %}
+    {% if person.website or person.scholar or person.github or person.linkedin or person.email %}
+      <ul class="lab-person-links">
+        {% if person.website %}<li><a href="{{ person.website }}">Website</a></li>{% endif %}
+        {% if person.scholar %}<li><a href="https://scholar.google.com/citations?user={{ person.scholar }}">Scholar</a></li>{% endif %}
+        {% if person.github %}<li><a href="https://github.com/{{ person.github }}">GitHub</a></li>{% endif %}
+        {% if person.linkedin %}<li><a href="https://www.linkedin.com/in/{{ person.linkedin }}">LinkedIn</a></li>{% endif %}
+        {% if person.email %}<li><a href="mailto:{{ person.email }}">Email</a></li>{% endif %}
+      </ul>
+    {% endif %}
+  </div>
+</div>

@@ -1,0 +1,13 @@
+# Local preview with the prebuilt al-folio image: `docker compose up`, then http://localhost:8081
+# (the personal site's preview uses 8080, so both can run at once)
+services:
+  jekyll:
+    image: amirpourmand/al-folio:latest
+    command: bash -c "cd /srv/jekyll && bundle exec jekyll serve --host 0.0.0.0 --port 8081 --destination /tmp/_site --force_polling --livereload --livereload-port 35730"
+    ports:
+      - 8081:8081
+      - 35730:35730
+    volumes:
+      - .:/srv/jekyll
+    environment:
+      - JEKYLL_ENV=development

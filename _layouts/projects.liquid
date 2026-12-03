@@ -1,0 +1,41 @@
+---
+layout: default
+---
+{% comment %}
+  All projects, one section each, ordered by `importance` (1 first): title, status,
+  description and links on the left; the project's `image`, if set, on the right.
+  The full text, team and papers are on the project's own page.
+{% endcomment %}
+{% assign projects = site.projects | sort: 'importance', 'last' %}
+<div class="post">
+  <header class="post-header">
+    <h1 class="post-title">{{ page.title }}</h1>
+    <p class="post-description">{{ page.description }}</p>
+  </header>
+
+  {% assign body = content | strip %}
+  {% if body != '' %}
+    <div class="lab-prose lab-intro">{{ content }}</div>
+  {% endif %}
+
+  {% for project in projects %}
+    <section class="lab-theme{% if project.image %} lab-theme-with-figure{% endif %}">
+      <div class="lab-theme-text">
+        <h2 class="lab-theme-title"><a href="{{ project.url | relative_url }}">{{ project.title }}</a></h2>
+        {% if project.status %}
+          <p class="lab-theme-status"><span class="lab-status">{{ project.status | capitalize }}</span></p>
+        {% endif %}
+        <p class="lab-theme-text-body">{{ project.description }}</p>
+        <p class="lab-theme-links">
+          <a class="lab-more" href="{{ project.url | relative_url }}">Project page</a>
+          {% if project.code %}<a class="lab-more" href="{{ project.code }}">Code</a>{% endif %}
+        </p>
+      </div>
+      {% if project.image %}
+        <a class="lab-theme-figure" href="{{ project.url | relative_url }}" tabindex="-1" aria-hidden="true">
+          <img src="{{ project.image | relative_url }}" alt="" loading="lazy">
+        </a>
+      {% endif %}
+    </section>
+  {% endfor %}
+</div>

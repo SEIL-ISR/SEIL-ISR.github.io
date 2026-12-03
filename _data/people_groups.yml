@@ -1,0 +1,18 @@
+# Groups on the People page, in display order. A group with no members is not shown.
+# `id` is the value of `group` in a file in _people/.
+- id: pi
+  title: Principal Investigator
+- id: researchers
+  title: Researchers # everyone besides the PI, as on the EXACT lab's People page; the role line on each card says Ph.D. student, staff and so on
+- id: postdoc
+  title: Postdoctoral Researchers
+- id: phd
+  title: Ph.D. Students
+- id: ms
+  title: M.S. Students
+- id: ug
+  title: Undergraduate Researchers
+- id: visitor
+  title: Visiting Researchers
+- id: alumni
+  title: Alumni

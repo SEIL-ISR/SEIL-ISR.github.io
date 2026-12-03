@@ -1,0 +1,37 @@
+{% comment %}
+  Footer for the lab site; replaces the al_folio_core 1.0.15 include.
+  A dark band with the lab's name and the menu, over a red band with the copyright line and
+  links to the Institute and the University, after the footer of the Institute for Systems
+  Research site. Text links only: no University logos or wordmarks.
+{% endcomment %}
+<footer class="sticky-bottom lab-footer" role="contentinfo">
+  <div class="lab-footer-main">
+    <div class="container lab-footer-row">
+      <div class="lab-footer-id">
+        <p class="lab-footer-name">{{ site.lab_name }} ({{ site.title }})</p>
+        <p>{{ site.lab_affiliation }}</p>
+        <p>{{ site.lab_location }}</p>
+      </div>
+      <ul class="lab-footer-links">
+        {% assign sorted_pages = site.pages | sort: 'nav_order' %}
+        {% for p in sorted_pages %}
+          {% if p.nav and p.autogen == null %}
+            <li><a href="{{ p.url | relative_url }}">{{ p.title }}</a></li>
+          {% endif %}
+        {% endfor %}
+        {% if site.lab_github %}
+          <li><a href="{{ site.lab_github }}">GitHub</a></li>
+        {% endif %}
+      </ul>
+    </div>
+  </div>
+  <div class="lab-footer-base">
+    <div class="container lab-footer-row">
+      <p>&copy; {{ site.time | date: '%Y' }} {{ site.lab_name }}</p>
+      <ul class="lab-footer-base-links">
+        <li><a href="https://isr.umd.edu">Institute for Systems Research</a></li>
+        <li><a href="https://umd.edu">University of Maryland</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>

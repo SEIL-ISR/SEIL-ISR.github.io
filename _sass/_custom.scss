@@ -1,0 +1,958 @@
+// Styles of the SEIL lab site, on top of the al-folio theme.
+// Colors are the University of Maryland palette as the Institute for Systems Research site
+// (isr.umd.edu) uses it: red, gold and black, with that site's six greys; type is Source Sans,
+// as there. Light is the default color mode; dark is offered through the toggle.
+// Gold fails contrast on white, so it is used only on black or dark grey, or as a fill under dark text.
+
+// ------------------------------------------------------------------
+// palette and type
+
+:root {
+  // fixed colors: the black header, the dark banner and footer, the red strip and rules
+  --umd-red: #e31933;
+  --umd-gold: #ffd200;
+  --isr-ink: #121b21;
+  --isr-slate: #434a4f;
+  --isr-grey: #8a9298;
+  --isr-line: #dcddde;
+  --isr-mist: #f0f0f0;
+
+  // theme variables, read by the al-folio styles
+  --global-bg-color: #ffffff;
+  --global-card-bg-color: #ffffff;
+  --global-text-color: #121b21;
+  --global-text-color-light: #434a4f;
+  --global-theme-color: #e31933;
+  --global-hover-color: #121b21;
+  --global-hover-text-color: #ffffff;
+  --global-highlight-color: #e31933;
+  --global-divider-color: #dcddde;
+  --global-code-bg-color: #f0f0f0;
+
+  // lab roles that change with the color mode
+  --lab-accent: #e31933; // links, buttons, venue badges
+  --lab-on-accent: #ffffff; // text on the accent
+  --lab-button-hover: #121b21;
+  --lab-on-button-hover: #ffffff;
+  --lab-surface: #f0f0f0; // photo frames, status labels
+  --lab-figure: #dcddde; // the silhouette in an empty photo frame
+  --lab-line: #dcddde;
+  --lab-title-rule: #121b21; // under page titles
+
+  --lab-font: "Source Sans 3", "Source Sans Pro", system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+}
+
+html[data-theme="dark"] {
+  --global-bg-color: #121b21;
+  --global-card-bg-color: #1a252c;
+  --global-text-color: #f0f0f0;
+  --global-text-color-light: #b4babe;
+  --global-theme-color: #ffd200;
+  --global-hover-color: #ffffff;
+  --global-hover-text-color: #121b21;
+  --global-highlight-color: #ffd200;
+  --global-divider-color: #2e3a42;
+  --global-code-bg-color: #1a252c;
+
+  --lab-accent: #ffd200;
+  --lab-on-accent: #121b21;
+  --lab-button-hover: #ffffff;
+  --lab-on-button-hover: #121b21;
+  --lab-surface: #1a252c;
+  --lab-figure: #2e3a42;
+  --lab-line: #2e3a42;
+  --lab-title-rule: #dcddde;
+}
+
+// the theme's Tailwind layer sets Roboto; unlayered rules take precedence over it
+html,
+body,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+button,
+input,
+select,
+textarea {
+  font-family: var(--lab-font);
+}
+
+body {
+  font-size: 1.0625rem;
+  // the home banner reaches the window edges; clip, unlike hidden, keeps sticky positioning working
+  overflow-x: clip;
+}
+
+// ------------------------------------------------------------------
+// navigation bar: black, under a red strip
+
+#navbar.lab-navbar {
+  min-height: 78px;
+  padding-top: 0;
+  padding-bottom: 0;
+  border-top: 6px solid var(--umd-red);
+  border-bottom: 0;
+  background-color: #000000;
+  box-shadow: none;
+  opacity: 1;
+}
+
+#navbar.lab-navbar > .container {
+  min-height: 72px;
+}
+
+// keeps page content clear of the fixed bar: 6px strip + 72px bar
+body.fixed-top-nav {
+  padding-top: 78px;
+}
+
+// the brand row keeps the bar's height when the phone menu opens below it
+#navbar.lab-navbar .lab-brand {
+  display: inline-flex;
+  align-items: center;
+  min-height: 72px;
+  gap: 0.9rem;
+  margin-right: 1.5rem;
+  padding: 0;
+  text-decoration: none;
+}
+
+#navbar.lab-navbar .lab-brand-mark {
+  font-size: 1.85rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  line-height: 1;
+  color: #ffffff;
+}
+
+#navbar.lab-navbar .lab-brand-name {
+  max-width: 15.5rem;
+  padding-left: 0.9rem;
+  border-left: 2px solid var(--umd-gold);
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: normal;
+  color: #ffffff;
+}
+
+// between the phone layout and a laptop-wide window the menu needs the room
+@media (min-width: 576px) and (max-width: 991.98px) {
+  #navbar.lab-navbar .lab-brand-name {
+    display: none;
+  }
+}
+
+#navbar.lab-navbar .navbar-nav .nav-item .nav-link {
+  padding: 0.5rem 0.9rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+#navbar.lab-navbar .navbar-nav .nav-item .nav-link:hover,
+#navbar.lab-navbar .navbar-nav .nav-item .nav-link:focus-visible {
+  color: var(--umd-gold);
+}
+
+#navbar.lab-navbar .navbar-nav .nav-item.active > .nav-link {
+  text-decoration: underline 3px var(--umd-red);
+  text-underline-offset: 0.55rem;
+}
+
+#navbar.lab-navbar #light-toggle,
+#navbar.lab-navbar #light-toggle i {
+  color: #ffffff;
+}
+
+#navbar.lab-navbar #light-toggle:hover,
+#navbar.lab-navbar #light-toggle:hover i {
+  color: var(--umd-gold);
+}
+
+#navbar.lab-navbar .navbar-toggler .icon-bar {
+  background-color: #ffffff;
+}
+
+// the opened menu on a phone
+@media (max-width: 575.98px) {
+  #navbar.lab-navbar .navbar-collapse {
+    padding-bottom: 0.75rem;
+  }
+
+  #navbar.lab-navbar .navbar-nav .nav-item .nav-link {
+    padding: 0.6rem 0;
+  }
+}
+
+// ------------------------------------------------------------------
+// page header (theme layout `page` and the lab layouts share these classes)
+
+.post .post-header {
+  margin: 0 0 2.25rem;
+  padding-bottom: 0.9rem;
+  border-bottom: 2px solid var(--lab-title-rule);
+}
+
+.post .post-header .post-title {
+  margin: 0;
+  font-size: clamp(2rem, 4vw, 2.6rem);
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--global-text-color);
+}
+
+.post .post-header .post-description {
+  max-width: 50rem;
+  margin: 0.6rem 0 0;
+  font-size: 1.3rem;
+  line-height: 1.45;
+  color: var(--global-text-color-light);
+}
+
+// the theme prints the paragraph even when a page has no description
+.post .post-header .post-description:empty {
+  display: none;
+}
+
+.lab-crumb {
+  margin: 0 0 0.4rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.lab-crumb a {
+  color: var(--lab-accent);
+  text-decoration: none;
+}
+
+.lab-crumb a:hover {
+  text-decoration: underline;
+}
+
+// ------------------------------------------------------------------
+// home page banner: short name, a gold band with the full name, the affiliation
+
+.lab-banner {
+  position: relative;
+  // from the container's edges out to the window's; -3rem undoes the container's top margin
+  margin: -3rem calc(50% - 50vw) 0;
+  padding: clamp(3rem, 8vw, 5rem) 0 clamp(2rem, 5vw, 3rem);
+  background-color: var(--isr-ink);
+  background-position: center;
+  background-size: cover;
+  text-align: center;
+}
+
+// in dark mode the banner has the page's color, so a rule marks its lower edge
+html[data-theme="dark"] .lab-banner {
+  border-bottom: 1px solid var(--global-divider-color);
+}
+
+// a photo is darkened so the white text keeps its contrast
+.lab-banner-photo::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: rgba(18, 27, 33, 0.62);
+}
+
+.lab-banner > * {
+  position: relative;
+}
+
+.lab-banner .lab-banner-title {
+  margin: 0;
+  font-weight: 700;
+}
+
+.lab-banner .lab-banner-mark {
+  display: block;
+  padding: 0 1rem 0 calc(1rem + 0.1em); // the extra left padding balances the trailing letter spacing
+  font-size: clamp(3.75rem, 11vw, 7rem);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  line-height: 1;
+  color: #ffffff;
+}
+
+.lab-banner .lab-banner-name {
+  display: block;
+  margin-top: clamp(1.5rem, 4vw, 2.5rem);
+  padding: 1.1rem 1rem;
+  background-color: var(--umd-gold);
+  font-size: clamp(1.05rem, 2.6vw, 1.65rem);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  line-height: 1.3;
+  text-transform: uppercase;
+  color: var(--isr-ink);
+}
+
+.lab-banner .lab-banner-affiliation {
+  margin: clamp(1.25rem, 3vw, 1.75rem) 1rem 0;
+  font-size: 1.1rem;
+  letter-spacing: 0.02em;
+  color: #ffffff;
+}
+
+// ------------------------------------------------------------------
+// sections and their headings
+
+.lab-section {
+  margin: 3.25rem 0;
+}
+
+.lab-heading {
+  margin: 0 0 1.5rem;
+  padding-bottom: 0.55rem;
+  border-bottom: 3px solid var(--umd-red);
+  font-size: 1.7rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--global-text-color);
+}
+
+// a heading with a link at its right end; the rule spans both
+.lab-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  margin-bottom: 1.5rem;
+  padding-bottom: 0.55rem;
+  border-bottom: 3px solid var(--umd-red);
+}
+
+.lab-section-head .lab-heading {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+// a small uppercase link, after the "more" links of the Institute's site
+a.lab-more {
+  padding-bottom: 1px;
+  border-bottom: 2px solid currentColor;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--lab-accent);
+}
+
+a.lab-more:hover,
+a.lab-more:focus-visible {
+  color: var(--global-text-color);
+  text-decoration: none;
+}
+
+.lab-lead {
+  max-width: 50rem;
+  margin: 0;
+  font-size: 1.35rem;
+  line-height: 1.55;
+  color: var(--global-text-color);
+}
+
+.lab-pi {
+  margin: 1.5rem 0 0;
+  font-size: 1.1rem;
+  color: var(--global-text-color);
+}
+
+.lab-pi .lab-pi-label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--global-text-color-light);
+}
+
+// running text keeps a readable line length; figures use the full width
+.lab-prose {
+  font-size: 1.1rem;
+  line-height: 1.65;
+}
+
+.lab-prose > :not(figure) {
+  max-width: 50rem;
+}
+
+.lab-prose > figure {
+  margin: 2rem 0;
+}
+
+.lab-prose a,
+.lab-lead a,
+.lab-pi a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.lab-intro {
+  margin-bottom: 1rem;
+}
+
+// figures and animations in project text (_includes/lab/media.liquid); a pair sits side by
+// side from tablet width up, as the media on the EXACT lab's Research page
+.lab-media {
+  margin: 1.75rem 0;
+}
+
+// figures are drawn for a white page, so they keep a white panel in dark mode too
+.lab-media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--lab-line);
+  background-color: #ffffff;
+}
+
+.lab-media img[data-zoomable] {
+  cursor: zoom-in;
+}
+
+.lab-media figcaption {
+  margin-top: 0.5rem;
+  font-size: 0.95rem;
+  line-height: 1.45;
+  color: var(--global-text-color-light);
+}
+
+.lab-prose > .lab-media-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.75rem 1.5rem;
+  max-width: none;
+  margin: 1.75rem 0;
+}
+
+.lab-media-pair .lab-media {
+  margin: 0;
+}
+
+@media (min-width: 768px) {
+  .lab-prose > .lab-media-pair {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+}
+
+// subheadings written in Markdown (project text, Contact page); the year headings on
+// Publications have their own rule below
+.post article h2:not(.bibliography),
+.post article h3 {
+  margin: 2rem 0 0.6rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--global-text-color);
+}
+
+.post article h2:not(.bibliography) {
+  font-size: 1.45rem;
+}
+
+.post article h3 {
+  font-size: 1.2rem;
+}
+
+.post article > h2:first-child {
+  margin-top: 0;
+}
+
+// ------------------------------------------------------------------
+// project list on the home page
+
+.lab-project-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+  gap: 0 2.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lab-project-list li {
+  padding: 1rem 0 1.1rem;
+  border-bottom: 1px solid var(--lab-line);
+  color: var(--global-text-color);
+}
+
+a.lab-project-list-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--lab-accent);
+  text-decoration: none;
+}
+
+a.lab-project-list-title:hover {
+  text-decoration: underline;
+}
+
+.lab-project-list p {
+  margin: 0.3rem 0 0;
+  line-height: 1.5;
+  color: var(--global-text-color-light);
+}
+
+// ------------------------------------------------------------------
+// projects page: one section per project
+
+.lab-theme {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem 2.5rem;
+  padding: 2.25rem 0;
+  border-top: 1px solid var(--lab-line);
+}
+
+.post-header + .lab-theme,
+.lab-intro + .lab-theme {
+  padding-top: 0.25rem;
+  border-top: 0;
+}
+
+@media (min-width: 768px) {
+  .lab-theme-with-figure {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+  }
+}
+
+.lab-theme .lab-theme-title {
+  margin: 0;
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.lab-theme-title a {
+  color: var(--global-text-color);
+  text-decoration: none;
+}
+
+.lab-theme-title a:hover {
+  color: var(--lab-accent);
+}
+
+.lab-theme-status {
+  margin: 0.6rem 0 0;
+}
+
+.lab-theme .lab-theme-text-body {
+  margin: 0.75rem 0 0;
+  font-size: 1.15rem;
+  line-height: 1.55;
+  color: var(--global-text-color);
+}
+
+.lab-theme-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.75rem;
+  margin: 1.25rem 0 0;
+}
+
+// figures are drawn for a white page, so they keep a white panel in dark mode too
+.lab-theme-figure {
+  display: block;
+  padding: 0.75rem;
+  border: 1px solid var(--lab-line);
+  background-color: #ffffff;
+}
+
+.lab-theme-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.lab-status {
+  display: inline-block;
+  padding: 0.15rem 0.55rem;
+  background-color: var(--lab-surface);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--global-text-color);
+}
+
+// ------------------------------------------------------------------
+// project page
+
+.lab-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+
+a.lab-button {
+  padding: 0.5rem 1.1rem;
+  background-color: var(--lab-accent);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--lab-on-accent);
+}
+
+a.lab-button:hover,
+a.lab-button:focus-visible {
+  background-color: var(--lab-button-hover);
+  color: var(--lab-on-button-hover);
+  text-decoration: none;
+}
+
+// ------------------------------------------------------------------
+// people: a large card for the Principal Investigator, a photo grid for everyone else
+
+.lab-people-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .lab-people-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 992px) {
+  .lab-people-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+// the team on a project page: smaller cards
+.lab-project .lab-people-grid {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 10.5rem), 1fr));
+  gap: 1.75rem 1.25rem;
+}
+
+.lab-project .lab-person .lab-person-name {
+  font-size: 1rem;
+}
+
+.lab-project .lab-person .lab-person-role,
+.lab-project .lab-person-links li {
+  font-size: 0.92rem;
+}
+
+.lab-photo {
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  background-color: var(--lab-surface);
+}
+
+.lab-photo img,
+.lab-photo svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.lab-photo img {
+  object-fit: cover;
+}
+
+.lab-photo svg {
+  fill: var(--lab-figure);
+}
+
+.lab-person .lab-person-name {
+  margin: 0.75rem 0 0;
+  font-size: 1.1rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--global-text-color);
+}
+
+.lab-person .lab-person-role {
+  margin: 0.15rem 0 0;
+  font-size: 1rem;
+  line-height: 1.4;
+  color: var(--global-text-color-light);
+}
+
+.lab-person-links {
+  margin: 0.25rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+// the bar follows each link, so a wrapped line ends with a bar instead of starting with one
+.lab-person-links li {
+  display: inline;
+  white-space: nowrap;
+  font-size: 1rem;
+  color: var(--global-text-color-light);
+}
+
+.lab-person-links li:not(:last-child)::after {
+  content: "|";
+  margin: 0 0.4rem;
+}
+
+.lab-person-links a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.lab-person-large {
+  display: grid;
+  grid-template-columns: minmax(0, 15rem) minmax(0, 1fr);
+  align-items: end;
+  gap: 1rem 2rem;
+}
+
+.lab-person-large .lab-person-name {
+  margin-top: 0;
+  font-size: 1.6rem;
+}
+
+.lab-person-large .lab-person-role {
+  font-size: 1.15rem;
+}
+
+// on a phone the card stacks: the photo keeps a modest width, the text takes the full width
+@media (max-width: 575.98px) {
+  .lab-person-large {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .lab-person-large .lab-photo {
+    max-width: 12rem;
+  }
+}
+
+// ------------------------------------------------------------------
+// news list on the home page
+
+.lab-news {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lab-news li {
+  display: grid;
+  grid-template-columns: 7rem 1fr;
+  gap: 0.25rem 1.5rem;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid var(--lab-line);
+  color: var(--global-text-color);
+}
+
+.lab-news time {
+  font-weight: 700;
+  color: var(--global-text-color);
+}
+
+@media (max-width: 575.98px) {
+  .lab-news li {
+    grid-template-columns: 1fr;
+  }
+}
+
+// ------------------------------------------------------------------
+// footer: a dark band over a red band, after the Institute's site
+
+// on a short page the footer must sit at the bottom of the window: the page is a column at
+// least one window tall, and the content takes the slack
+body.sticky-bottom-footer {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+body.sticky-bottom-footer > .container[role="main"] {
+  flex: 1 0 auto;
+  width: 100%;
+}
+
+footer.sticky-bottom.lab-footer {
+  margin-top: 4.5rem;
+  padding: 0;
+  border: 0;
+  background-color: transparent;
+  font-size: 0.95rem;
+  text-align: left;
+}
+
+footer.lab-footer .container {
+  text-align: left;
+}
+
+.lab-footer-main {
+  padding: 2.25rem 0;
+  background-color: var(--isr-ink);
+}
+
+html[data-theme="dark"] .lab-footer-main {
+  border-top: 1px solid var(--global-divider-color);
+}
+
+.lab-footer-base {
+  padding: 0.85rem 0;
+  background-color: var(--umd-red);
+}
+
+.lab-footer-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+}
+
+.lab-footer-main .lab-footer-row {
+  align-items: flex-start;
+}
+
+.lab-footer-id p {
+  margin: 0;
+  line-height: 1.5;
+  color: var(--isr-line);
+}
+
+.lab-footer-id .lab-footer-name {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.lab-footer-links,
+.lab-footer-base-links {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lab-footer-links li {
+  color: var(--umd-gold);
+}
+
+.lab-footer-links li + li::before {
+  content: "|";
+  margin: 0 0.7rem;
+}
+
+.lab-footer-links a {
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: #ffffff;
+}
+
+.lab-footer-links a:hover,
+.lab-footer-links a:focus-visible {
+  color: var(--umd-gold);
+}
+
+.lab-footer-base p,
+.lab-footer-base li {
+  margin: 0;
+  color: #ffffff;
+}
+
+.lab-footer-base-links li + li::before {
+  content: "|";
+  margin: 0 0.6rem;
+}
+
+.lab-footer-base a {
+  text-decoration: none;
+  color: #ffffff;
+}
+
+.lab-footer-base a:hover,
+.lab-footer-base a:focus-visible {
+  text-decoration: underline;
+  color: #ffffff;
+}
+
+// ------------------------------------------------------------------
+// publications
+
+// year headings: left-aligned labels in place of the theme's large faded numerals
+.publications h2.bibliography {
+  margin: 2.5rem 0 1rem;
+  padding: 0 0 0.4rem;
+  border-top: 0;
+  border-bottom: 1px solid var(--lab-line);
+  font-size: 1.35rem;
+  font-weight: 700;
+  text-align: left;
+  color: var(--global-text-color);
+}
+
+// the entry text takes all the width beside the venue badge; the theme reserves
+// two empty columns for thumbnails, which this site does not use
+@media (min-width: 576px) {
+  .publications ol.bibliography li .row > .col-sm-8 {
+    flex: 1 1 0%;
+    max-width: none;
+    min-width: 0; // the hidden BibTeX block would otherwise set the minimum width
+  }
+}
+
+// on narrow screens the badge stacks above the entry; keep it badge-sized.
+// The theme's .w-100 sets width: 100% !important inside a cascade layer, which
+// an unlayered !important cannot override, so cap max-width instead.
+@media (max-width: 575.98px) {
+  .publications ol.bibliography li .abbr .badge {
+    max-width: max-content;
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+  }
+}
+
+.publications ol.bibliography li .abbr abbr {
+  border-radius: 0;
+  background-color: var(--lab-accent);
+  font-weight: 700;
+  color: var(--lab-on-accent) !important;
+}
+
+.publications ol.bibliography li .links a.btn {
+  border: 1px solid var(--lab-line);
+  border-radius: 0;
+  font-weight: 600;
+  color: var(--global-text-color);
+}
+
+.publications ol.bibliography li .links a.btn:hover {
+  border-color: var(--lab-accent);
+  color: var(--lab-accent);
+}
+
+#bibsearch {
+  border: 1px solid var(--lab-line);
+  border-radius: 0;
+  background-color: var(--global-card-bg-color);
+  color: var(--global-text-color);
+}
+
+#bibsearch::placeholder {
+  color: var(--global-text-color-light);
+}

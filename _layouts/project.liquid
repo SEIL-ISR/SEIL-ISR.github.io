@@ -1,0 +1,52 @@
+---
+layout: default
+---
+{% comment %}
+  One project page. Front matter: title, description, status, code, website, people, image.
+  `image` is the picture beside the project on /projects/; it is not repeated here.
+  Team: the names in `people` are file names in _people/ (without .md).
+  Publications: every entry in _bibliography/papers.bib whose `project` field contains this
+  page's file name. jekyll-scholar fills in {{ page.slug }} inside the tag before it runs the
+  query, and an empty result prints nothing, so the heading is left out then.
+{% endcomment %}
+<div class="post lab-project">
+  <header class="post-header">
+    <p class="lab-crumb"><a href="{{ '/projects/' | relative_url }}">Projects</a></p>
+    <h1 class="post-title">{{ page.title }}</h1>
+    <p class="post-description">{{ page.description }}</p>
+    {% if page.status or page.code or page.website %}
+      <div class="lab-meta">
+        {% if page.status %}<span class="lab-status">{{ page.status | capitalize }}</span>{% endif %}
+        {% if page.code %}<a class="lab-button" href="{{ page.code }}">Code</a>{% endif %}
+        {% if page.website %}<a class="lab-button" href="{{ page.website }}">Website</a>{% endif %}
+      </div>
+    {% endif %}
+  </header>
+
+  <article class="lab-prose">
+    {{ content }}
+  </article>
+
+  {% if page.people %}
+    <section class="lab-section">
+      <h2 class="lab-heading">Team</h2>
+      <div class="lab-people-grid">
+        {% for slug in page.people %}
+          {% assign person = site.people | where: 'slug', slug | first %}
+          {% if person %}
+            {% include lab/person_card.liquid person=person %}
+          {% endif %}
+        {% endfor %}
+      </div>
+    </section>
+  {% endif %}
+
+  {% capture project_papers %}{% bibliography --query @*[project~={{ page.slug }}] %}{% endcapture %}
+  {% assign project_papers_text = project_papers | strip %}
+  {% if project_papers_text != '' %}
+    <section class="lab-section">
+      <h2 class="lab-heading">Publications</h2>
+      <div class="publications">{{ project_papers }}</div>
+    </section>
+  {% endif %}
+</div>

@@ -1,0 +1,11 @@
+{% comment %}
+  One figure in project text: an image or animated GIF with a caption.
+  Parameters: path (a file under assets/), caption, alt (defaults to the caption),
+  zoom (true: a click enlarges the image).
+  Keep animated GIFs out of assets/img/: the site makes still WebP copies of the images there.
+{% endcomment %}
+{% assign media_alt = include.alt | default: include.caption | strip_html | escape %}
+<figure class="lab-media">
+  <img src="{{ include.path | relative_url }}" alt="{{ media_alt }}" loading="lazy"{% if include.zoom %} data-zoomable{% endif %}>
+  {% if include.caption %}<figcaption>{{ include.caption }}</figcaption>{% endif %}
+</figure>

@@ -1,0 +1,97 @@
+{% comment %}
+  Head metadata for the lab site. It replaces the include of the same name in
+  al_folio_core 1.0.15 (pinned in the Gemfile), which is written for a single author.
+  - Tab titles: the full lab name on the home page, "Page | SEIL" elsewhere.
+  - `meta_description` in a page's front matter feeds the description tags, so the search
+    snippet can differ from the lead text that `description` prints on the page.
+  - Schema.org: the site is published by a ResearchOrganization; every string goes
+    through `jsonify`, so quotes and line breaks cannot break the block.
+  - Color mode: light unless the visitor picked dark with the toggle (end of this file).
+{% endcomment %}
+{% if site.enable_google_verification or site.enable_bing_verification %}
+  <!-- Website verification -->
+  {% if site.enable_google_verification %}
+    <meta name="google-site-verification" content="{{ site.google_site_verification }}">
+  {% endif %}
+  {% if site.enable_bing_verification %}
+    <meta name="msvalidate.01" content="{{ site.bing_site_verification }}">
+  {% endif %}
+  <meta http-equiv="Permissions-Policy" content="interest-cohort=()">
+{% endif %}
+
+{% capture lab_title %}{{ site.lab_name }} ({{ site.title }}){% endcapture %}
+{% capture page_title %}{% if page.url == '/' %}{{ lab_title }}{% elsif page.title %}{{ page.title }} | {{ site.title }}{% else %}{{ lab_title }}{% endif %}{% endcapture %}
+{% capture meta_description %}{{ page.meta_description | default: page.description | default: site.description | strip }}{% endcapture %}
+{% capture page_url %}{{ page.url | prepend: site.baseurl | prepend: site.url | remove_first: 'index.html' }}{% endcapture %}
+{% capture home_url %}{{ '/' | prepend: site.baseurl | prepend: site.url }}{% endcapture %}
+
+<!-- Standard metadata -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<title>{{ page_title | escape }}</title>
+<meta name="author" content="{{ site.lab_name | escape }}">
+<meta name="description" content="{{ meta_description | escape }}">
+{% if page.keywords or site.keywords %}
+  <meta name="keywords" content="{{ page.keywords | default: site.keywords | escape }}">
+{% endif %}
+
+{% if site.serve_og_meta %}
+  <!-- OpenGraph -->
+  <meta property="og:site_name" content="{{ lab_title | escape }}">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{{ page_title | escape }}">
+  <meta property="og:url" content="{{ page_url }}">
+  <meta property="og:description" content="{{ meta_description | escape }}">
+  {% if page.og_image or site.og_image %}
+    {% assign og_image_source = page.og_image | default: site.og_image %}
+    {% if og_image_source contains '://' %}
+      {% assign og_image_url = og_image_source %}
+    {% else %}
+      {% assign og_image_url = og_image_source | prepend: site.baseurl | prepend: site.url %}
+    {% endif %}
+    <meta property="og:image" content="{{ og_image_url }}">
+  {% endif %}
+  <meta property="og:locale" content="{{ site.lang }}">
+
+  <!-- Twitter card -->
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="{{ page_title | escape }}">
+  <meta name="twitter:description" content="{{ meta_description | escape }}">
+  {% if page.og_image or site.og_image %}
+    <meta name="twitter:image" content="{{ og_image_url }}">
+  {% endif %}
+{% endif %}
+
+{% if site.serve_schema_org %}
+  <!-- Schema.org -->
+  <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": {{ lab_title | jsonify }},
+        "headline": {{ page_title | jsonify }},
+        "url": {{ page_url | jsonify }},
+        "description": {{ meta_description | jsonify }},
+        "publisher":
+        {
+            "@type": "ResearchOrganization",
+            "name": {{ site.lab_name | jsonify }},
+            "alternateName": {{ site.title | jsonify }},
+            {% if site.lab_github %}
+            "sameAs": [{{ site.lab_github | jsonify }}],
+            {% endif %}
+            "url": {{ home_url | jsonify }}
+        }
+    }
+  </script>
+{% endif %}
+
+{% if site.enable_darkmode %}
+  <!-- Light by default. The theme's theme.js, loaded after this include, applies the stored
+       setting and treats a missing one as "system" (follow the operating system). A stored
+       "dark" was chosen with the toggle and is kept; anything else becomes "light". -->
+  <script>
+    if (localStorage.getItem("theme") !== "dark") localStorage.setItem("theme", "light");
+  </script>
+{% endif %}
